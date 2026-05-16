@@ -3,7 +3,8 @@ name: IAP
 type: ARM
 deviceName: STM32F407VETx
 packDir: .pack/Keil/STM32F4xx_DFP.2.14.0
-srcDirs: []
+srcDirs:
+  - user_lib
 virtualFolder:
   name: <virtual_root>
   files: []
@@ -62,6 +63,7 @@ targets:
         - USE_HAL_DRIVER
         - STM32F407xx
       incList:
+        - .
         - ../Core/Inc
         - ../Drivers/STM32F4xx_HAL_Driver/Inc
         - ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy
@@ -69,6 +71,7 @@ targets:
         - ../Drivers/CMSIS/Include
         - .cmsis/include
         - RTE/_IAP
+        - user_lib
       libList: []
     excludeList: []
     settings:
@@ -84,28 +87,22 @@ targets:
           afterBuildTasks: []
           asm-compiler:
             $use: asm-auto
-            defines: []
-            misc-controls: ""
           beforeBuildTasks: []
           c/cpp-compiler:
             language-c: c99
             language-cpp: c++11
-            link-time-optimization: false
+            misc-controls: -fno-exceptions -fno-rtti -fno-threadsafe-statics
             one-elf-section-per-function: true
             optimization: level-3
             short-enums#wchar: true
             warnings: ac5-like-warnings
           global:
             output-debug-info: enable
-            use-microLIB: false
           linker:
             $outputTaskExcludes:
               - .bin
             misc-controls: --diag_suppress=L6329
             output-format: elf
-            ro-base: ""
-            rw-base: ""
-            xo-base: ""
         scatterFilePath: ""
         storageLayout:
           RAM:

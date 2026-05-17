@@ -61,11 +61,11 @@ void iap::iap_proc(uint32_t period)
                 done = true;
                 if(!upgrade())
                 {
-                    // 升级失败 — 停在 bootloader，等待 MCU 复位
+                    // 升级失败，复位 MCU
                     uart.write_bytes((const uint8_t *)"Upgrade FAIL, reset MCU\n",
                                        strlen("Upgrade FAIL, reset MCU\n"));
                     delay::ms(100);     // 等消息发完
-                    NVIC_SystemReset();     // 触发系统复位 → 重新回到 bootloader
+                    NVIC_SystemReset();     // 系统复位
                 }
                 return;
             }

@@ -64,7 +64,8 @@ void iap::iap_proc(uint32_t period)
                     // 升级失败 — 停在 bootloader，等待 MCU 复位
                     uart.write_bytes((const uint8_t *)"Upgrade FAIL, reset MCU\n",
                                        strlen("Upgrade FAIL, reset MCU\n"));
-                    while(1){}
+                    delay::ms(100);     // 等消息发完
+                    NVIC_SystemReset();     // 触发系统复位 → 重新回到 bootloader
                 }
                 return;
             }
@@ -91,7 +92,6 @@ void iap::iap_proc(uint32_t period)
         }
     }
 }
-
 
 /**
  * @brief 检查 APP 分区是否存在有效固件

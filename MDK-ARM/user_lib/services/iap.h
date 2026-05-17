@@ -25,7 +25,7 @@ class iap
         bool wait_hex_line(char *buf, uint32_t size, uint32_t timeout_ms);
 
     private:
-        iap() = default;
+        iap();
         iap(const iap &) = delete;
         iap &operator=(const iap &) = delete;
 

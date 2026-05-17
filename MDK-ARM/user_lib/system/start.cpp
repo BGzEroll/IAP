@@ -6,8 +6,8 @@
  */
 static void event_list(void)
 {
-    static event handshake_task(200, [](uint32_t period){iap::instance().iap_proc(period);});
-    handshake_task.start();
+    static event iap_task(200, [](uint32_t period){iap::instance().iap_proc(period);});
+    iap_task.start();
 }
 
 /**

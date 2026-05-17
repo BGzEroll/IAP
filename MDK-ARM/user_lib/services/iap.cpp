@@ -24,6 +24,19 @@ iap &iap::instance()
     return instance;
 }
 
+/**
+ * @brief IAP 构造函数
+ */
+iap::iap()
+{
+    uart.init();
+}
+
+/**
+ * @brief 处理 IAP 事件
+ *
+ * @param period 事件周期（毫秒）
+ */
 void iap::iap_proc(uint32_t period)
 {
     if(done){return;}
@@ -46,11 +59,11 @@ void iap::iap_proc(uint32_t period)
             {
                 // 握手成功，进入升级模式
                 done = true;
-                if(upgrade())
+                if(!upgrade())
                 {
                     // 升级失败 — 停在 bootloader，等待 MCU 复位
-                    uart.write_bytes((const uint8_t *)"Upgrade FAIL, reset MCU\r\n",
-                                       strlen("Upgrade FAIL, reset MCU\r\n"));
+                    uart.write_bytes((const uint8_t *)"Upgrade FAIL, reset MCU\n",
+                                       strlen("Upgrade FAIL, reset MCU\n"));
                     while(1){}
                 }
                 return;
@@ -117,15 +130,15 @@ bool iap::app_exists()
 bool iap::upgrade()
 {
     // 应答握手
-    uart.write_bytes((const uint8_t *)"OK\r\n", strlen("OK\r\n"));
+    uart.write_bytes((const uint8_t *)"OK\n", strlen("OK\n"));
 
     // 擦除 APP 扇区
     if(!erase_app_sectors())
     {
-        uart.write_bytes((const uint8_t *)"Erase FAIL\r\n", strlen("Erase FAIL\r\n"));
+        uart.write_bytes((const uint8_t *)"Erase FAIL\n", strlen("Erase FAIL\n"));
         return false;
     }
-    uart.write_bytes((const uint8_t *)"Send hex file...\r\n", strlen("Send hex file...\r\n"));
+    uart.write_bytes((const uint8_t *)"Send hex file...\n", strlen("Send hex file...\n"));
 
     // 逐行接收 .hex 文件
     char line[HEX_LINE_BUF_SIZE];
@@ -141,7 +154,7 @@ bool iap::upgrade()
 
         if(!parse_hex_line(line, data, addr, len, type, ext_base))
         {
-            uart.write_bytes((const uint8_t *)"Hex error\r\n", strlen("Hex error\r\n"));
+            uart.write_bytes((const uint8_t *)"Hex error\n", strlen("Hex error\n"));
             return false;
         }
 
@@ -152,7 +165,7 @@ bool iap::upgrade()
                 {
                     if(!flash_write_byte(addr + i, data[i]))
                     {
-                        uart.write_bytes((const uint8_t *)"Write FAIL\r\n", strlen("Write FAIL\r\n"));
+                        uart.write_bytes((const uint8_t *)"Write FAIL\n", strlen("Write FAIL\n"));
                         return false;
                     }
                 }
@@ -170,14 +183,14 @@ bool iap::upgrade()
 
     if(!eof)
     {
-        uart.write_bytes((const uint8_t *)"Timeout\r\n", strlen("Timeout\r\n"));
+        uart.write_bytes((const uint8_t *)"Timeout\n", strlen("Timeout\n"));
         return false;
     }
 
     // 完成，跳转 APP
     {
         char msg[48];
-        int n = snprintf(msg, sizeof(msg), "Done: %lu bytes, jumping...\r\n", (unsigned long)total);
+        int n = snprintf(msg, sizeof(msg), "Done: %lu bytes, jumping...\n", (unsigned long)total);
         uart.write_bytes((const uint8_t *)msg, n);
     }
 
@@ -291,6 +304,7 @@ bool iap::flash_erase_sector(uint32_t sector)
  *
  * @param addr 目标地址
  * @param byte 数据
+ * 
  * @return true  成功
  * @return false 失败
  */
@@ -335,10 +349,10 @@ bool iap::erase_app_sectors()
 
         if(!flash_erase_sector(s))
         {
-            uart.write_bytes((const uint8_t *)"FAIL\r\n", strlen("FAIL\r\n"));
+            uart.write_bytes((const uint8_t *)"FAIL\n", strlen("FAIL\n"));
             return false;
         }
-        uart.write_bytes((const uint8_t *)"OK\r\n", strlen("OK\r\n"));
+        uart.write_bytes((const uint8_t *)"OK\n", strlen("OK\n"));
     }
     return true;
 }

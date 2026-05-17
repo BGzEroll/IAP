@@ -19,7 +19,7 @@ static void debug_proc(uint32_t tick)
 	// }
 
     static uint32_t jump_count = 0;
-    if((jump_count += tick) >= 10000 && (jump_count = 0, 1))
+    if((jump_count += tick) >= 1000 && (jump_count = 0, 1))
     {
         iap::instance().jump_to_app();
     }
@@ -52,8 +52,6 @@ extern "C" void start_init_all(void)
 {
 #ifdef DEBUG_TEST
     uart_0.init();
-
-    // jump_to_app();
 #endif
 
 	event_list();

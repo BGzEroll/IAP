@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"d:\\\\Embedded-related\\\\STM32\\\\Hands-on\\\\halLib\\\\IAP\\\\MDK-ARM\\\\\")",
+      "Read(//d/Embedded-related/STM32/Hands-on/halLib/IAP/**)",
+      "Bash(which eide *)",
+      "Read(//c/Users/16004/.eide/**)",
+      "Bash(eide --help)"
+    ]
+  }
+}

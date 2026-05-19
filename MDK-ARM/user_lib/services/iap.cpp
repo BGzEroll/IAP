@@ -77,7 +77,7 @@ void iap::iap_proc(uint32_t period)
     }
 
     // 超时处理
-    if(elapsed >= 3000)
+    if(elapsed >= 500)
     {
         if(app_exists())
         {

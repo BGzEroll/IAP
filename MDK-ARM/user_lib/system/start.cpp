@@ -6,7 +6,7 @@
  */
 static void event_list(void)
 {
-    static event iap_task(200, [](uint32_t period){iap::instance().iap_proc(period);});
+    static event iap_task(50, [](uint32_t period){iap::instance().iap_proc(period);});
     iap_task.start();
 }
 

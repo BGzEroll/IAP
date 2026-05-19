@@ -2,7 +2,7 @@
 
 #include "stm32f4xx_hal_flash_ex.h"
 #include "system/delay.h"
-#include "drivers/bus/uart.h"
+#include "drivers/bus/uart_bus.h"
 #include <cstdio>
 #include <string.h>
 
